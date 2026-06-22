@@ -1,0 +1,39 @@
+name: Test "@workspace/contracts" package
+
+on:
+  push:
+    paths:
+      - 'packages/contracts/**/*.sol'
+      - 'packages/contracts/**/*.ts'
+      - 'packages/contracts/**/*.test.ts'
+      - 'packages/contracts/**/*.spec.ts'
+      - 'packages/contracts/package.json'
+
+permissions:
+  contents: read
+
+jobs:
+  test-contracts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
+        with:
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22.19.0
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Run tests
+        working-directory: packages/contracts
+        run: pnpm test
